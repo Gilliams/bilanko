@@ -12,6 +12,8 @@ import { SchemasEvolution } from '../components/SchemasEvolution';
 import { GalerieCard } from '../components/Medias';
 import { BilanActions } from '../components/BilanActions';
 import type { Bilan, Patient } from '../types';
+import { creerProgramme } from './ProgrammeEditor';
+import { avancement } from '../lib/parcours';
 
 const LATERALITE = { droitier: 'Droitier', gaucher: 'Gaucher', ambidextre: 'Ambidextre' } as const;
 const TABAC = { non: 'Non', oui: 'Oui', sevre: 'Sevré' } as const;
@@ -108,6 +110,9 @@ export function PatientDetail() {
           <button className="btn btn-ghost" onClick={() => setEditing(true)}>
             Modifier
           </button>
+          <Link className="btn btn-ghost" to={`/parcours?patient=${p.id}`}>
+            Bilan par zone
+          </Link>
           <button className="btn btn-primary" onClick={() => setNewBilan(true)}>
             + Nouveau bilan
           </button>
@@ -212,6 +217,44 @@ export function PatientDetail() {
         </div>
         <SeancesCard patientId={p.id} />
       </div>
+
+      <section className="card programmes-card">
+        <div className="head-row">
+          <h2>Programmes d’exercices</h2>
+          <button className="btn btn-small btn-ghost" onClick={() => nav(`/programmes/${creerProgramme(p.id, bilans.find((b) => b.parcours)?.id)}`)}>
+            + Nouveau programme
+          </button>
+        </div>
+        {db.programmes.filter((pr) => pr.patientId === p.id).length === 0 ? (
+          <p className="muted">Aucun programme. Créez-en un à la fin d’un bilan par zone, ou ici.</p>
+        ) : (
+          <ul className="list">
+            {db.programmes
+              .filter((pr) => pr.patientId === p.id)
+              .map((pr) => {
+                const seances = Object.values(pr.realise).filter((c) => avancement(pr.blocs, c).faits > 0).length;
+                return (
+                  <li key={pr.id} className="list-row">
+                    <div>
+                      <strong>{pr.nom}</strong>
+                      <small>
+                        {pr.blocs.reduce((n, b) => n + b.lignes.length, 0)} exercice(s) · {seances} séance(s) faite(s)
+                      </small>
+                    </div>
+                    <div className="cell-actions">
+                      <Link className="btn btn-small btn-ghost" to={`/programmes/${pr.id}`}>
+                        Modifier
+                      </Link>
+                      <Link className="btn btn-small btn-ghost" to={`/programmes/${pr.id}/patient`}>
+                        Vue patient
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+          </ul>
+        )}
+      </section>
 
       <SchemasEvolution patientId={p.id} />
 

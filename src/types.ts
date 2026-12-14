@@ -229,6 +229,8 @@ export interface Bilan {
   /** Items de la bibliothèque ajoutés à ce bilan */
   itemsAjoutes?: string[];
   conclusion?: string;
+  /** Bilan construit avec le parcours par zone : localisations indiquées et zones explorées */
+  parcours?: { localisations: string[]; zones: string[] };
   createdAt: string;
   updatedAt: string;
 }
@@ -256,4 +258,42 @@ export interface Cabinet {
   couleur?: string;
   logo?: string;
   signature?: string;
+}
+
+/** Ligne d'un programme d'exercices : un exercice de la bibliothèque (ou libre) et sa prescription. */
+export interface LigneProgramme {
+  id: string;
+  exerciceId: string;
+  /** Nom saisi pour un exercice libre, ou pour renommer celui de la bibliothèque */
+  nom?: string;
+  series: number;
+  reps?: string;
+  duree?: string;
+  charge?: string;
+  repos?: string;
+  notes?: string;
+  video?: string;
+}
+
+export interface BlocProgramme {
+  id: string;
+  titre: string;
+  lignes: LigneProgramme[];
+}
+
+/** Programme d'exercices à domicile remis au patient. */
+export interface Programme {
+  id: string;
+  patientId: string;
+  bilanId?: string;
+  nom: string;
+  frequence?: string;
+  consignes?: string;
+  /** Zones travaillées, pour classer les suggestions */
+  zones: string[];
+  blocs: BlocProgramme[];
+  /** Séances faites par le patient : date ISO → identifiants des lignes cochées */
+  realise: Record<string, string[]>;
+  createdAt: string;
+  updatedAt: string;
 }

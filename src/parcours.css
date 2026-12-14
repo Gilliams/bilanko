@@ -1,0 +1,118 @@
+/* Bilan par zone ------------------------------------------------- */
+.parcours-patient { text-align: right; }
+.parcours-etapes { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.parcours-etape { font: inherit; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 0.55rem; padding: 0.55rem 1rem; cursor: pointer; }
+.parcours-etape.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.parcours-etape:disabled { opacity: 0.45; cursor: not-allowed; }
+.parcours-patients { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.5rem; }
+.parcours-patient-choix { width: 100%; display: flex; align-items: center; gap: 0.7rem; text-align: left; font: inherit; border: 1px solid var(--border); background: #fff; border-radius: 0.6rem; padding: 0.6rem 0.7rem; cursor: pointer; color: var(--text); }
+.parcours-patient-choix:hover, .parcours-patient-choix.is-on { border-color: var(--primary); background: var(--primary-50); }
+.parcours-pied { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 1.25rem; }
+.parcours-zones { margin-top: 1rem; }
+.parcours-outils { display: grid; grid-template-columns: 1fr 19rem; gap: 1.25rem; align-items: start; }
+.parcours-resume { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.parcours-resume h2, .parcours-resume h3 { margin: 0; }
+.parcours-compte { margin: 0; font-size: 0.95rem; }
+.parcours-compte strong { font-size: 1.6rem; color: var(--primary); }
+.parcours-modele { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.88rem; cursor: pointer; }
+.parcours-modele input { margin-top: 0.2rem; }
+.parcours-groupe { border-left: 4px solid var(--primary); }
+.parcours-groupe.is-general { border-left-color: #868e96; }
+.parcours-groupe.is-voisine { border-left-color: var(--warn); }
+.parcours-groupe-tete { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 0.6rem; }
+.parcours-groupe-tete h2 { margin: 0.1rem 0 0; }
+.parcours-groupe-actions { display: flex; align-items: center; gap: 0.6rem; }
+.parcours-axe { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.parcours-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.parcours-liste li { border: 1px solid var(--border); border-radius: 0.55rem; padding: 0.5rem 0.7rem; }
+.parcours-liste li.is-on { border-color: var(--primary); background: var(--primary-50); }
+.parcours-outil { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; }
+.parcours-outil input { margin-top: 0.2rem; }
+.parcours-outil > span:nth-child(2) { flex: 1; min-width: 0; }
+.parcours-liste .lien-discret { margin-left: 1.6rem; }
+.parcours-fiche { margin: 0.4rem 0 0 1.6rem; font-size: 0.85rem; }
+.parcours-fiche p { margin: 0.3rem 0; }
+.parcours-sections { margin: 0.8rem 0 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+
+.zp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: 0.5rem 1.5rem; margin-top: 1rem; }
+.zp-outils { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; }
+.zp-intensite { min-width: 12rem; }
+.zp-intensite input { width: 100%; accent-color: var(--primary); }
+.zp-corps svg { width: 100%; max-height: 34rem; display: block; cursor: crosshair; touch-action: manipulation; }
+.zp-silhouette path { fill: var(--body-fill); stroke: var(--body-stroke); stroke-width: 1.4; }
+.zp-details path { fill: none; stroke: var(--body-stroke); stroke-width: 0.8; opacity: 0.6; }
+.zp-repere { font-size: 13px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
+.zp-repere.is-discret { font-weight: 500; opacity: 0.7; }
+.zp-marque circle { opacity: 0.85; stroke: #fff; stroke-width: 2; }
+.zp-marque text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.zp-survol circle { fill: var(--primary); opacity: 0.25; }
+.zp-survol text { font-size: 13px; font-weight: 600; fill: var(--primary-600); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.zp-liste { display: flex; flex-direction: column; gap: 0.5rem; }
+.zp-points { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.zp-points li { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--border); border-radius: 0.55rem; padding: 0.4rem 0.5rem; }
+.zp-points li > span:nth-child(2) { flex: 1; }
+.zp-num { width: 1.5rem; height: 1.5rem; border-radius: 50%; color: #fff; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center; flex: none; }
+
+/* Programmes d’exercices ----------------------------------------- */
+.programmes-card { margin-top: 1.25rem; }
+.programme-nom { font: inherit; font-size: 1.6rem; font-weight: 700; border: 1px solid transparent; border-radius: 0.4rem; padding: 0 0.3rem; margin-left: -0.3rem; background: none; color: var(--text); width: 100%; min-width: 18rem; }
+.programme-nom:hover, .programme-nom:focus { border-color: var(--border); background: #fff; outline: none; }
+.programme-grille { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 1.25rem; align-items: start; }
+.programme-infos { display: grid; grid-template-columns: 14rem 1fr; gap: 0 1rem; }
+.programme-infos .field { margin-bottom: 0; }
+.programme-bloc.is-cible { border-color: var(--primary); }
+.programme-bloc-tete { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+.programme-bloc-lettre { width: 1.8rem; height: 1.8rem; border-radius: 0.45rem; background: var(--primary); color: #fff; font-weight: 700; display: grid; place-items: center; flex: none; }
+.programme-bloc-titre { flex: 1; font: inherit; font-size: 1.05rem; font-weight: 700; border: 1px solid transparent; background: none; border-radius: 0.4rem; padding: 0.2rem 0.3rem; color: var(--text); }
+.programme-bloc-titre:hover, .programme-bloc-titre:focus { border-color: var(--border); background: #fff; outline: none; }
+.programme-cible { color: var(--primary); }
+.programme-lignes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.programme-ligne { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.6rem; background: #fff; }
+.programme-ligne-tete { display: flex; align-items: center; gap: 0.6rem; }
+.programme-ligne-nom { flex: 1; min-width: 0; }
+.programme-num { font-size: 0.78rem; font-weight: 700; color: var(--muted); width: 1.8rem; }
+.programme-prescription { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.6rem; }
+.programme-prescription label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.programme-prescription .span-2 { grid-column: span 2; }
+.programme-prescription .span-all { grid-column: 1 / -1; }
+.programme-biblio { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; max-height: calc(100vh - 2rem); }
+.programme-biblio h2 { margin: 0; }
+.programme-biblio .chip { font-size: 0.76rem; padding: 0.2rem 0.6rem; }
+.programme-biblio-liste { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: grid; gap: 0.35rem; }
+.programme-biblio-liste li { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--border); border-radius: 0.55rem; padding: 0.45rem 0.55rem; }
+.programme-biblio-liste li > div { flex: 1; min-width: 0; font-size: 0.88rem; }
+.programme-biblio-liste .item-tag { display: inline-block; margin-top: 0.15rem; color: var(--primary); font-weight: 600; }
+.programme-biblio-liste .item-tag.is-voisine { color: var(--warn); }
+.vignette { width: 2.6rem; height: 2.6rem; border-radius: 0.55rem; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; color: var(--tag); background: color-mix(in srgb, var(--tag) 14%, white); text-transform: uppercase; }
+.vignette.is-petite { width: 2rem; height: 2rem; font-size: 0.7rem; }
+
+.programme-patient { max-width: 52rem; }
+.pp-entete { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.pp-consignes { background: var(--primary-50); border-radius: 0.5rem; padding: 0.6rem 0.8rem; margin: 0.8rem 0 0; }
+.pp-jour { display: flex; align-items: flex-end; gap: 1.25rem; margin-top: 1.25rem; }
+.pp-jour label { width: 11rem; }
+.pp-progress { flex: 1; margin-bottom: 0.9rem; height: 0.6rem; }
+.pp-jour strong { margin-bottom: 0.6rem; white-space: nowrap; }
+.pp-bloc { margin-top: 1.25rem; }
+.pp-lignes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.pp-lignes li { display: flex; gap: 0.8rem; align-items: flex-start; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.7rem; }
+.pp-lignes li.is-fait { background: #ebfbee; border-color: #b2f2bb; }
+.pp-coche { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid var(--border); background: #fff; color: #fff; font-weight: 800; cursor: pointer; flex: none; }
+.pp-lignes li.is-fait .pp-coche { background: var(--success); border-color: var(--success); }
+.pp-texte { flex: 1; min-width: 0; }
+.pp-texte p { margin: 0.35rem 0; font-size: 0.9rem; }
+.pp-dosage { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+.pp-dosage span { font-size: 0.78rem; font-weight: 600; background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 0.1rem 0.55rem; }
+.pp-historique { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.pp-historique li { display: grid; grid-template-columns: 8rem 1fr 3rem; align-items: center; gap: 0.8rem; }
+.pp-historique .progress { margin: 0; }
+
+@media (max-width: 1100px) {
+  .parcours-outils, .programme-grille, .zp { grid-template-columns: 1fr; }
+  .parcours-resume, .programme-biblio { position: static; max-height: none; }
+  .programme-prescription { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .programme-patient .card { box-shadow: none; break-inside: avoid; }
+  .pp-lignes li { break-inside: avoid; }
+}

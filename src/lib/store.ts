@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { estDessin } from './dessin';
 import { supprimerMedias } from './medias';
-import type { Bilan, BilanTemplate, BilanType, Cabinet, FieldValue, Patient, SectionDef, Seance } from '../types';
+import type { Bilan, BilanTemplate, BilanType, Cabinet, FieldValue, Patient, Programme, SectionDef, Seance } from '../types';
 
 /**
  * Stockage local (localStorage) — volontairement simple pour l'exercice.
@@ -25,6 +25,8 @@ export interface DB {
   modeles: BilanTemplate[];
   /** Sections enregistrées par l'utilisateur, réutilisables dans tous les modèles */
   sectionsBiblio: SectionDef[];
+  /** Programmes d'exercices à domicile */
+  programmes: Programme[];
   cabinet: Cabinet;
 }
 
@@ -32,7 +34,7 @@ const KEY = 'bilanko:db';
 
 /** Un nouveau bilan reprend les valeurs, sauf les schémas : ils restent visibles en transparence. */
 const valeursReprises = (values: Record<string, FieldValue>) => Object.fromEntries(Object.entries(structuredClone(values)).filter(([, v]) => !estDessin(v)));
-const empty = (): DB => ({ version: 1, patients: [], bilans: [], seances: [], suivis: {}, favoris: [], memos: {}, modelesFavoris: [], modeles: [], sectionsBiblio: [], cabinet: {} });
+const empty = (): DB => ({ version: 1, patients: [], bilans: [], seances: [], suivis: {}, favoris: [], memos: {}, modelesFavoris: [], modeles: [], sectionsBiblio: [], programmes: [], cabinet: {} });
 
 export interface Storage {
   getItem(k: string): string | null;
@@ -96,6 +98,7 @@ export function createStore(storage: Storage = typeof localStorage !== 'undefine
         patients: db.patients.filter((p) => p.id !== id),
         bilans: db.bilans.filter((b) => b.patientId !== id),
         seances: db.seances.filter((s) => s.patientId !== id),
+        programmes: db.programmes.filter((pr) => pr.patientId !== id),
         suivis,
         memos,
       });
@@ -210,13 +213,33 @@ export function createStore(storage: Storage = typeof localStorage !== 'undefine
     updateSeance(id: string, patch: Partial<Seance>) {
       commit({ ...db, seances: db.seances.map((s) => (s.id === id ? { ...s, ...patch, id } : s)) });
     },
+    addProgramme(data: Omit<Programme, 'id' | 'createdAt' | 'updatedAt' | 'realise'>): Programme {
+      const pr: Programme = { ...data, realise: {}, id: uid(), createdAt: now(), updatedAt: now() };
+      commit({ ...db, programmes: [...db.programmes, pr] });
+      return pr;
+    },
+    updateProgramme(id: string, patch: Partial<Programme>) {
+      commit({ ...db, programmes: db.programmes.map((pr) => (pr.id === id ? { ...pr, ...patch, id, updatedAt: now() } : pr)) });
+    },
+    deleteProgramme(id: string) {
+      commit({ ...db, programmes: db.programmes.filter((pr) => pr.id !== id) });
+    },
+    /** Coche ou décoche un exercice fait par le patient à une date. */
+    toggleRealise(programmeId: string, date: string, ligneId: string) {
+      const pr = db.programmes.find((x) => x.id === programmeId);
+      if (!pr) return;
+      const jour = pr.realise[date] ?? [];
+      const suivant = jour.includes(ligneId) ? jour.filter((l) => l !== ligneId) : [...jour, ligneId];
+      this.updateProgramme(programmeId, { realise: { ...pr.realise, [date]: suivant } });
+    },
+
     deleteSeance(id: string) {
       commit({ ...db, seances: db.seances.filter((s) => s.id !== id) });
     },
 
     /** Remplace les données de démonstration en gardant les informations du cabinet et la bibliothèque de sections. */
     replaceAll(next: DB) {
-      commit({ ...next, cabinet: db.cabinet, sectionsBiblio: db.sectionsBiblio });
+      commit({ ...empty(), ...next, cabinet: db.cabinet, sectionsBiblio: db.sectionsBiblio });
     },
   };
 }

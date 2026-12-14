@@ -11,7 +11,11 @@ import { Modeles } from './pages/Modeles';
 import { Bibliotheque } from './pages/Bibliotheque';
 import { ModeleEditor } from './pages/ModeleEditor';
 import { CabinetPage } from './pages/CabinetPage';
+import { Parcours } from './pages/Parcours';
+import { ProgrammeEditor } from './pages/ProgrammeEditor';
+import { ProgrammePatient } from './pages/ProgrammePatient';
 import './styles.css';
+import './parcours.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -27,6 +31,9 @@ createRoot(document.getElementById('root')!).render(
           <Route path="modeles/:id" element={<ModeleEditor />} />
           <Route path="cabinet" element={<CabinetPage />} />
           <Route path="bibliotheque" element={<Bibliotheque />} />
+          <Route path="parcours" element={<Parcours />} />
+          <Route path="programmes/:id" element={<ProgrammeEditor />} />
+          <Route path="programmes/:id/patient" element={<ProgrammePatient />} />
           <Route path="*" element={<div className="page">Page introuvable.</div>} />
         </Route>
       </Routes>

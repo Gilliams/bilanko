@@ -12,6 +12,7 @@ import { MediasChamp } from '../components/Medias';
 import { ImportDynamo } from '../components/ImportDynamo';
 import { ciblesDuModele } from '../lib/importCsv';
 import type { BilanType, FieldValue } from '../types';
+import { creerProgramme } from './ProgrammeEditor';
 
 export function BilanEditor() {
   const { id } = useParams();
@@ -78,6 +79,17 @@ export function BilanEditor() {
           {ciblesDuModele(template).length > 0 && (
             <button className="btn btn-ghost" onClick={() => setImportCsv(true)}>
               Importer un CSV (dynamomètre)
+            </button>
+          )}
+          {bilan.parcours && (
+            <button
+              className="btn btn-ghost"
+              onClick={() => {
+                const existant = db.programmes.find((p) => p.bilanId === bilan.id);
+                nav(`/programmes/${existant?.id ?? creerProgramme(bilan.patientId, bilan.id)}`);
+              }}
+            >
+              {db.programmes.some((p) => p.bilanId === bilan.id) ? 'Programme d’exercices' : 'Créer le programme d’exercices'}
             </button>
           )}
           <Link to={`/bilans/${bilan.id}/apercu`} className="btn btn-ghost">

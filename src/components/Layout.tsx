@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 
 const NAV = [
   { to: '/', label: 'Tableau de bord', icon: 'M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10', end: true },
+  { to: '/parcours', label: 'Bilan par zone', icon: 'M12 3a2 2 0 110 4 2 2 0 010-4zM8 9h8l-1 6h-2l-1 6-1-6H9zM17 13l3 1M18 17l2-1' },
   { to: '/patients', label: 'Patients', icon: 'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.87M16 3.13a3.5 3.5 0 010 6.75' },
   { to: '/modeles', label: 'Modèles de bilans', icon: 'M9 4h6l1 2h3v15H5V6h3zM9 11h6M9 15h4' },
   { to: '/cabinet', label: 'Mon cabinet', icon: 'M4 21V5l8-3 8 3v16M4 21h16M9 21v-5h6v5M9 9h6M9 12.5h6' },
